@@ -1,48 +1,34 @@
-# Kuis Kasih
+# Sahabat Orang Samaria
 
-Kuis Alkitab berbahasa Indonesia dengan sistem ala Family 100. Pemain menebak jawaban survei, setiap jawaban punya poin dan tingkat kebenaran (Sangat Umum, Umum, Langka), dan tersedia 3 kesempatan salah.
+Aplikasi web (PWA) cerita Alkitab untuk anak: 64 cerita Perjanjian Baru dengan komik bergambar, ayat emas, dan kuis.
+Bisa dipasang di layar utama HP dan dipakai tanpa internet.
+
+## Isi repo
+- `index.html`: seluruh aplikasi (cerita, ayat, kuis, tampilan)
+- `sw.js`: service worker untuk mode offline
+- `manifest.webmanifest` dan `icon-*.png`: pengaturan dan ikon aplikasi
+- `.github/workflows/pages.yml`: menerbitkan otomatis ke GitHub Pages
 
 ## Fitur
+- **Cerita:** 64 cerita, masing-masing dengan komik 6 panel yang bisa digeser ke samping, nomor panel kecil, dan keterangan teks dalam beberapa bentuk. Teks bisa dibacakan.
+- **Ayat emas:** pencarian ayat berdasarkan perasaan atau kata kunci (misalnya takut, sedih, senang).
+- **Kuis:** tiga level (Mudah, Sedang, Sulit), bisa dipilih per kitab (Matius, Markus, Lukas, Yohanes, Kisah Para Rasul, Wahyu). Nilai terbaik per kitab dan level tersimpan di HP. Setelah menjawab, aplikasi menampilkan sumber jawaban dari Alkitab (kitab, pasal, dan ayat). Tombol "Kuis cerita ini" di akhir setiap cerita hanya memuat soal dari cerita itu. Kuis dari menu Kuis tetap acak.
+- **Tampilan:** zoom layar dikunci supaya tampilan stabil untuk anak.
 
-- **Kuis Biasa (Acak):** 10 ronde yang dipilih acak dari 48 soal di 6 kategori (Perjanjian Lama, Perjanjian Baru, Yesus dan Mukjizat, Hidup Kristen, Sekolah Minggu, Pra Remaja). Setiap kali dimainkan, soalnya berbeda.
-- **Kuis per Cerita Alkitab:** 8 cerita (Penciptaan, Nuh dan Air Bah, Daud dan Goliat, Daniel di Gua Singa, Yunus dan Ikan Besar, Kelahiran Yesus, Yesus Memberi Makan 5000 Orang, Zakheus). Tiap cerita punya ringkasan, bacaan Alkitab, dan 2 ronde yang hanya berisi materi cerita itu.
-- Mode Santai dan mode Timer (15 detik per jawaban)
-- Fakta dan **Sumber Alkitab** (rujukan pasal dan ayat) di akhir setiap ronde
-- Satu file HTML, tanpa instalasi dan tanpa koneksi ke server lain
+## Cara menerbitkan
+1. Unggah semua berkas ke repo (cabang `main`).
+2. Buka **Settings → Pages**, pada **Source** pilih **GitHub Actions**.
+3. Buka tab **Actions** dan tunggu "Terbitkan ke GitHub Pages" selesai (tanda centang hijau).
+4. Alamat aplikasi: `https://NAMA-GITHUB.github.io/NAMA-REPO/`
 
-## Cara menayangkan di GitHub Pages
+Setiap kali berkas diubah dan di-commit ke `main`, aplikasi terbit ulang sendiri.
+Versi cache di `sw.js` diganti otomatis oleh workflow, jadi tidak perlu diubah manual.
 
-1. Buat repository baru di GitHub, misalnya `kuis-kasih`.
-2. Upload `index.html` dan `README.md` ke repository tersebut.
-3. Buka **Settings > Pages**.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**, lalu pilih branch `main` dan folder `/ (root)`.
-5. Simpan. Setelah 1 sampai 2 menit, kuis bisa dibuka di `https://NAMA-GITHUB-KAMU.github.io/kuis-kasih/`.
+## Catatan komik
+Komik digambar dengan SVG dari data di `index.html` (daftar `KM`), jadi tidak ada berkas gambar tambahan dan tetap bisa dipakai offline.
+Wajah karakter berubah (sedih, kaget, gembira) otomatis dari kata kunci pada keterangan panel.
+Gambar masih sederhana. Beberapa adegan memakai ikon pengganti.
 
-Untuk mencoba di komputer sendiri, cukup buka `index.html` di browser.
-
-## Cara menambah atau mengubah soal
-
-Buka `index.html` dan cari `var C=[`. Setiap soal berformat (rujukan ayat ditaruh terpisah di daftar `REF`):
-
-```js
-["Pertanyaan?", "Fakta atau ayat penutup ronde.",
-  [["Jawaban 1", 30, ["sinonim", "ejaan lain"]],
-   ["Jawaban 2", 25, []],
-   ["Jawaban 3", 20, []],
-   ["Jawaban 4", 15, []],
-   ["Jawaban 5", 10, []]]]
-```
-
-- Angka adalah poin survei. Tingkat kebenaran otomatis: 25 ke atas Sangat Umum, 15 sampai 24 Umum, di bawah 15 Langka.
-- Daftar dalam kurung siku terakhir berisi kata lain yang juga dianggap benar.
-- Soal baru untuk Kuis Biasa ditambahkan ke kategori dengan `C[0][1].push(...)` (angka 0 sampai 5 menunjukkan urutan kategori), atau buat kategori baru dengan `C.push(["Nama Kategori", [ ...soal... ]])`.
-- Sumber Alkitab ditambahkan di objek `REF`, dengan teks pertanyaan sebagai kunci dan rujukan ayat sebagai nilai, misalnya `"Pertanyaan?": "Kejadian 1:1-31"`.
-- Waktu timer diubah lewat `T=15` (satuan detik).
-
-### Menambah cerita
-
-Cari `var STORIES=[`. Setiap cerita berformat `["Judul", "Bacaan Alkitab", "Ringkasan", [ronde1, ronde2, ...]]`. Format ronde sama dengan soal biasa, dan bacaan Alkitab cerita otomatis tampil sebagai sumber di akhir setiap ronde.
-
-## Catatan
-
-Poin pada soal adalah contoh, bukan hasil survei sungguhan. Silakan sesuaikan dengan jemaat atau kelas kamu.
+## Catatan isi
+Teks cerita dan ayat ditulis ulang dengan bahasa anak (parafrase), bukan kutipan persis
+terjemahan Alkitab. Sebaiknya dicek oleh guru atau orang yang paham isi Alkitab sebelum dipakai mengajar.
